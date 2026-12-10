@@ -3,11 +3,12 @@ package hijackers
 import (
 	"crypto/tls"
 	"fmt"
-	"github.com/fedosgad/mirror_proxy/utils"
-	utls "github.com/refraction-networking/utls"
 	"io"
 	"net"
 	"net/url"
+
+	"github.com/fedosgad/mirror_proxy/utils"
+	utls "github.com/refraction-networking/utls"
 )
 
 type utlsHijacker struct {
@@ -109,6 +110,9 @@ func (h *utlsHijacker) clientHelloCallback(
 			if !h.allowInsecure {
 				return nil, fmt.Errorf("no SNI or name provided and InsecureSkipVerify == false")
 			}
+			remoteConfig.InsecureSkipVerify = true
+		}
+		if h.allowInsecure {
 			remoteConfig.InsecureSkipVerify = true
 		}
 

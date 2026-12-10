@@ -1,13 +1,14 @@
 package main
 
 import (
-	"github.com/elazarl/goproxy"
-	"github.com/fedosgad/mirror_proxy/hijackers"
-	"github.com/fedosgad/mirror_proxy/utils"
 	"io"
 	"net"
 	"net/http"
 	"sync"
+
+	"github.com/elazarl/goproxy"
+	"github.com/fedosgad/mirror_proxy/hijackers"
+	"github.com/fedosgad/mirror_proxy/utils"
 )
 
 func getTLSHijackFunc(hj hijackers.Hijacker) func(*http.Request, net.Conn, *goproxy.ProxyCtx) {
@@ -25,6 +26,7 @@ func getTLSHijackFunc(hj hijackers.Hijacker) func(*http.Request, net.Conn, *gopr
 		tlsConnL, tlsConnR, err := hj.GetConns(req.URL, connL, ctx)
 		if err != nil {
 			ctx.Warnf("Couldn't connect: %v", err)
+			_ = connL.Close()
 			return
 		}
 
